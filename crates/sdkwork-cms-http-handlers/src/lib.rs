@@ -38,8 +38,19 @@ where
             "SDKWORK_CMS_TENANT_ID",
             100_001,
         )?;
+        // Project the principal organization onto the numeric scope
+        // first (string-plane `iamorg-<uuid>` ids map deterministically);
+        // the env/default fallback applies only when no principal
+        // organization is present.
+        let organization_principal_value = principal
+            .and_then(|value| value.organization_id())
+            .map(|value| {
+                sdkwork_utils_rust::organization_scope_id(Some(value))
+                    .unwrap_or(0)
+                    .to_string()
+            });
         let organization_id = parse_identity(
-            principal.and_then(|value| value.organization_id()),
+            organization_principal_value.as_deref(),
             "SDKWORK_CMS_ORGANIZATION_ID",
             0,
         )?;

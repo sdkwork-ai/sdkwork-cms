@@ -13,4 +13,5 @@ axum.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 sdkwork-content-cms-service.workspace = true
+sdkwork-utils-rust.workspace = true
 sdkwork-web-core.workspace = true
