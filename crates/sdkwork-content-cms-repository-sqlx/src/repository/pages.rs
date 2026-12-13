@@ -13,9 +13,10 @@ impl CmsSqlxRepository {
         let limit = query.limit.min(100) as i64;
         let rows: Vec<(i64, i64, Option<i64>, String, String, String, i32, i64)> = sqlx::query_as(
             "SELECT id, site_id, channel_id, locale, path, title, publication_status, version 
-             FROM cms_page WHERE tenant_id = $1 AND deleted_at IS NULL ORDER BY updated_at DESC, id DESC LIMIT $2"
+             FROM cms_page WHERE tenant_id = $1 AND deleted_at IS NULL AND (organization_id = $2 OR organization_id = 0 OR $2 = 0) ORDER BY updated_at DESC, id DESC LIMIT $3"
         )
         .bind(ctx.tenant_id)
+        .bind(ctx.organization_id)
         .bind(limit)
         .fetch_all(self.pool())
         .await

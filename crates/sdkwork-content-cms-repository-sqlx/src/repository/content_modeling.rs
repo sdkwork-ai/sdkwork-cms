@@ -10,6 +10,7 @@ impl CmsSqlxRepository {
         ctx: &CmsRequestContext,
         query: ListBySiteQuery,
     ) -> CmsResult<CmsContentTypePage> {
+        self.retrieve_site(ctx, query.site_id).await?;
         let limit = query.limit.min(100) as i64;
         let rows: Vec<(i64, String, i64, String, String, String, i64, i32)> = sqlx::query_as(
             "SELECT id, uuid, site_id, code, name, content_kind, schema_version, status 
@@ -209,6 +210,9 @@ impl CmsSqlxRepository {
         ctx: &CmsRequestContext,
         query: ListContentFieldsQuery,
     ) -> CmsResult<CmsContentFieldPage> {
+        // Fields inherit the parent content type's scope (exact-org
+        // retrieve); an out-of-scope parent surfaces as not-found.
+        self.retrieve_content_type(ctx, query.content_type_id).await?;
         let limit = query.limit.min(100) as i64;
         let rows: Vec<(i64, i64, String, String, String, bool, bool, bool, bool)> = sqlx::query_as(
             "SELECT id, content_type_id, code, name, field_kind, required, searchable, filterable, sortable 

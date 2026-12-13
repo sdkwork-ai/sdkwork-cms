@@ -67,7 +67,7 @@ impl CmsSqlxRepository {
                 updated_at = $9,
                 updated_by = $10,
                 version = version + 1
-             WHERE tenant_id = $1 AND id = $2 AND version = $3 AND deleted_at IS NULL
+             WHERE tenant_id = $1 AND id = $2 AND version = $3 AND deleted_at IS NULL AND (organization_id = $11 OR $11 = 0)
              RETURNING id, uuid, tenant_id, organization_id, site_id, content_type_id, channel_id, locale, title, slug, summary, entry_status, publication_status, published_at, version"
         )
         .bind(ctx.tenant_id)
@@ -80,6 +80,7 @@ impl CmsSqlxRepository {
         .bind(&command.summary)
         .bind(&now)
         .bind(ctx.user_id)
+        .bind(ctx.organization_id)
         .fetch_optional(self.pool())
         .await
         .map_err(|e| sdkwork_content_cms_service::error::CmsError::internal(e.to_string()))?
@@ -128,10 +129,11 @@ impl CmsSqlxRepository {
     ) -> CmsResult<CmsEntry> {
         let row = sqlx::query_as::<_, crate::db::rows::CmsEntryRow>(
             "SELECT id, uuid, tenant_id, organization_id, site_id, content_type_id, channel_id, locale, title, slug, summary, entry_status, publication_status, published_at, version 
-             FROM cms_entry WHERE tenant_id = $1 AND id = $2 AND deleted_at IS NULL"
+             FROM cms_entry WHERE tenant_id = $1 AND id = $2 AND deleted_at IS NULL AND (organization_id = $3 OR organization_id = 0 OR $3 = 0)"
         )
         .bind(ctx.tenant_id)
         .bind(entry_id)
+        .bind(ctx.organization_id)
         .fetch_optional(self.pool())
         .await
         .map_err(|e| sdkwork_content_cms_service::error::CmsError::internal(e.to_string()))?
@@ -149,9 +151,9 @@ impl CmsSqlxRepository {
 
         let mut sql = String::from(
             "SELECT id, uuid, tenant_id, organization_id, site_id, content_type_id, channel_id, locale, title, slug, summary, entry_status, publication_status, published_at, version 
-             FROM cms_entry WHERE tenant_id = $1 AND deleted_at IS NULL"
+             FROM cms_entry WHERE tenant_id = $1 AND deleted_at IS NULL AND (organization_id = $2 OR organization_id = 0 OR $2 = 0)"
         );
-        let mut bind_idx = 2;
+        let mut bind_idx = 3;
 
         if query.site_id.is_some() {
             sql.push_str(&format!(" AND site_id = ${}", bind_idx));
@@ -177,7 +179,8 @@ impl CmsSqlxRepository {
         sql.push_str(&format!(" ORDER BY updated_at DESC, id DESC LIMIT ${}", bind_idx));
 
         let mut q = sqlx::query_as::<_, crate::db::rows::CmsEntryRow>(sqlx::AssertSqlSafe(sql.as_str()))
-            .bind(ctx.tenant_id);
+            .bind(ctx.tenant_id)
+            .bind(ctx.organization_id);
 
         if let Some(site_id) = query.site_id {
             q = q.bind(site_id);
@@ -423,11 +426,12 @@ impl CmsSqlxRepository {
     ) -> CmsResult<CommandResult> {
         let now = self.current_timestamp();
         let result = sqlx::query(
-            "UPDATE cms_entry_media SET status = 9, updated_at = $3 WHERE tenant_id = $1 AND id = $2 AND status = 1"
+            "UPDATE cms_entry_media SET status = 9, updated_at = $3 WHERE tenant_id = $1 AND id = $2 AND status = 1 AND (organization_id = $4 OR $4 = 0)"
         )
         .bind(ctx.tenant_id)
         .bind(media_id)
         .bind(&now)
+        .bind(ctx.organization_id)
         .execute(self.pool())
         .await
         .map_err(|e| sdkwork_content_cms_service::error::CmsError::internal(e.to_string()))?;
@@ -555,12 +559,13 @@ impl CmsSqlxRepository {
         .map_err(|e| sdkwork_content_cms_service::error::CmsError::internal(e.to_string()))?;
 
         sqlx::query(
-            "UPDATE cms_entry SET entry_status = 30, publication_status = 20, published_at = $3, published_version_id = current_version_id, updated_at = $3, updated_by = $4, version = version + 1 WHERE tenant_id = $1 AND id = $2 AND deleted_at IS NULL"
+            "UPDATE cms_entry SET entry_status = 30, publication_status = 20, published_at = $3, published_version_id = current_version_id, updated_at = $3, updated_by = $4, version = version + 1 WHERE tenant_id = $1 AND id = $2 AND deleted_at IS NULL AND (organization_id = $5 OR $5 = 0)"
         )
         .bind(ctx.tenant_id)
         .bind(command.owner_id)
         .bind(&now)
         .bind(ctx.user_id)
+        .bind(ctx.organization_id)
         .execute(&mut *tx)
         .await
         .map_err(|e| sdkwork_content_cms_service::error::CmsError::internal(e.to_string()))?;
@@ -605,12 +610,13 @@ impl CmsSqlxRepository {
         .map_err(|e| sdkwork_content_cms_service::error::CmsError::internal(e.to_string()))?;
 
         sqlx::query(
-            "UPDATE cms_entry SET publication_status = 30, updated_at = $3, updated_by = $4, version = version + 1 WHERE tenant_id = $1 AND id = $2 AND deleted_at IS NULL"
+            "UPDATE cms_entry SET publication_status = 30, updated_at = $3, updated_by = $4, version = version + 1 WHERE tenant_id = $1 AND id = $2 AND deleted_at IS NULL AND (organization_id = $5 OR $5 = 0)"
         )
         .bind(ctx.tenant_id)
         .bind(command.owner_id)
         .bind(&now)
         .bind(ctx.user_id)
+        .bind(ctx.organization_id)
         .execute(&mut *tx)
         .await
         .map_err(|e| sdkwork_content_cms_service::error::CmsError::internal(e.to_string()))?;
@@ -653,12 +659,13 @@ impl CmsSqlxRepository {
         .map_err(|e| sdkwork_content_cms_service::error::CmsError::internal(e.to_string()))?;
 
         sqlx::query(
-            "UPDATE cms_entry SET publication_status = 40, updated_at = $3, updated_by = $4, version = version + 1 WHERE tenant_id = $1 AND id = $2 AND deleted_at IS NULL"
+            "UPDATE cms_entry SET publication_status = 40, updated_at = $3, updated_by = $4, version = version + 1 WHERE tenant_id = $1 AND id = $2 AND deleted_at IS NULL AND (organization_id = $5 OR $5 = 0)"
         )
         .bind(ctx.tenant_id)
         .bind(command.owner_id)
         .bind(&now)
         .bind(ctx.user_id)
+        .bind(ctx.organization_id)
         .execute(&mut *tx)
         .await
         .map_err(|e| sdkwork_content_cms_service::error::CmsError::internal(e.to_string()))?;
@@ -685,7 +692,7 @@ impl CmsSqlxRepository {
                 updated_at = $6,
                 updated_by = $7,
                 version = version + 1
-             WHERE tenant_id = $1 AND id = $2 AND version = $3 AND deleted_at IS NULL
+             WHERE tenant_id = $1 AND id = $2 AND version = $3 AND deleted_at IS NULL AND (organization_id = $8 OR $8 = 0)
              RETURNING id, uuid, tenant_id, organization_id, site_id, content_type_id, channel_id, locale, title, slug, summary, entry_status, publication_status, published_at, version"
         )
         .bind(ctx.tenant_id)
@@ -695,6 +702,7 @@ impl CmsSqlxRepository {
         .bind(&command.scheduled_unpublish_at)
         .bind(&now)
         .bind(ctx.user_id)
+        .bind(ctx.organization_id)
         .fetch_optional(self.pool())
         .await
         .map_err(|e| sdkwork_content_cms_service::error::CmsError::internal(e.to_string()))?

@@ -13,9 +13,10 @@ impl CmsSqlxRepository {
         let limit = query.limit.min(100) as i64;
         let rows = sqlx::query_as::<_, crate::db::rows::CmsSiteRow>(
             "SELECT id, uuid, tenant_id, organization_id, code, name, default_locale, settings_json, status, version 
-             FROM cms_site WHERE tenant_id = $1 AND deleted_at IS NULL ORDER BY updated_at DESC, id DESC LIMIT $2"
+             FROM cms_site WHERE tenant_id = $1 AND deleted_at IS NULL AND (organization_id = $2 OR organization_id = 0 OR $2 = 0) ORDER BY updated_at DESC, id DESC LIMIT $3"
         )
         .bind(ctx.tenant_id)
+        .bind(ctx.organization_id)
         .bind(limit)
         .fetch_all(self.pool())
         .await
@@ -83,10 +84,11 @@ impl CmsSqlxRepository {
     ) -> CmsResult<CmsSite> {
         let row = sqlx::query_as::<_, crate::db::rows::CmsSiteRow>(
             "SELECT id, uuid, tenant_id, organization_id, code, name, default_locale, settings_json, status, version 
-             FROM cms_site WHERE tenant_id = $1 AND id = $2 AND deleted_at IS NULL"
+             FROM cms_site WHERE tenant_id = $1 AND id = $2 AND deleted_at IS NULL AND (organization_id = $3 OR organization_id = 0 OR $3 = 0)"
         )
         .bind(ctx.tenant_id)
         .bind(site_id)
+        .bind(ctx.organization_id)
         .fetch_optional(self.pool())
         .await
         .map_err(|e| sdkwork_content_cms_service::error::CmsError::internal(e.to_string()))?
@@ -113,7 +115,7 @@ impl CmsSqlxRepository {
                 updated_at = $8,
                 updated_by = $9,
                 version = version + 1
-             WHERE tenant_id = $1 AND id = $2 AND version = $3 AND deleted_at IS NULL
+             WHERE tenant_id = $1 AND id = $2 AND version = $3 AND deleted_at IS NULL AND (organization_id = $10 OR $10 = 0)
              RETURNING id, uuid, tenant_id, organization_id, code, name, default_locale, settings_json, status, version"
         )
         .bind(ctx.tenant_id)
@@ -125,6 +127,7 @@ impl CmsSqlxRepository {
         .bind(&command.settings_json)
         .bind(&now)
         .bind(ctx.user_id)
+        .bind(ctx.organization_id)
         .fetch_optional(self.pool())
         .await
         .map_err(|e| sdkwork_content_cms_service::error::CmsError::internal(e.to_string()))?
@@ -144,12 +147,13 @@ impl CmsSqlxRepository {
     ) -> CmsResult<CommandResult> {
         let now = self.current_timestamp();
         let result = sqlx::query(
-            "UPDATE cms_site SET status = 9, deleted_at = $3, deleted_by = $4 WHERE tenant_id = $1 AND id = $2 AND deleted_at IS NULL"
+            "UPDATE cms_site SET status = 9, deleted_at = $3, deleted_by = $4 WHERE tenant_id = $1 AND id = $2 AND deleted_at IS NULL AND (organization_id = $5 OR $5 = 0)"
         )
         .bind(ctx.tenant_id)
         .bind(site_id)
         .bind(&now)
         .bind(ctx.user_id)
+        .bind(ctx.organization_id)
         .execute(self.pool())
         .await
         .map_err(|e| sdkwork_content_cms_service::error::CmsError::internal(e.to_string()))?;
@@ -170,6 +174,7 @@ impl CmsSqlxRepository {
         ctx: &CmsRequestContext,
         query: ListBySiteQuery,
     ) -> CmsResult<CmsChannelPage> {
+        self.retrieve_site(ctx, query.site_id).await?;
         let limit = query.limit.min(100) as i64;
         let rows: Vec<(i64, String, i64, String, String, String, i32)> = sqlx::query_as(
             "SELECT id, uuid, site_id, code, name, channel_kind, status 

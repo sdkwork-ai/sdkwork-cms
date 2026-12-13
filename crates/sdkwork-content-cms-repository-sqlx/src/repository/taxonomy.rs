@@ -10,6 +10,7 @@ impl CmsSqlxRepository {
         ctx: &CmsRequestContext,
         query: ListBySiteQuery,
     ) -> CmsResult<CmsTaxonomyPage> {
+        self.retrieve_site(ctx, query.site_id).await?;
         let limit = query.limit.min(100) as i64;
         let rows: Vec<(i64, i64, String, String, String, i32)> = sqlx::query_as(
             "SELECT id, site_id, code, name, taxonomy_kind, status 
@@ -45,6 +46,7 @@ impl CmsSqlxRepository {
         ctx: &CmsRequestContext,
         command: TaxonomyCommand,
     ) -> CmsResult<CmsTaxonomy> {
+        self.retrieve_site(ctx, command.site_id).await?;
         let id = self.generate_id();
         let uuid = self.generate_uuid();
         let now = self.current_timestamp();
@@ -174,6 +176,21 @@ impl CmsSqlxRepository {
         ctx: &CmsRequestContext,
         query: ListTaxonomyTermsQuery,
     ) -> CmsResult<CmsTaxonomyTermPage> {
+        // Terms inherit their taxonomy's site scope: resolve the parent
+        // taxonomy inside the caller's organization scope, then verify
+        // the parent site itself is visible to the caller.
+        let parent_site_id: Option<i64> = sqlx::query_scalar(
+            "SELECT site_id FROM cms_taxonomy WHERE tenant_id = $1 AND id = $2 AND deleted_at IS NULL AND (organization_id = $3 OR organization_id = 0 OR $3 = 0)",
+        )
+        .bind(ctx.tenant_id)
+        .bind(query.taxonomy_id)
+        .bind(ctx.organization_id)
+        .fetch_optional(self.pool())
+        .await
+        .map_err(|e| sdkwork_content_cms_service::error::CmsError::internal(e.to_string()))?;
+        let parent_site_id = parent_site_id
+            .ok_or_else(|| sdkwork_content_cms_service::error::CmsError::not_found("taxonomy"))?;
+        self.retrieve_site(ctx, parent_site_id).await?;
         let limit = query.limit.min(100) as i64;
         let rows: Vec<(i64, i64, Option<i64>, String, String, String, String, i32)> = sqlx::query_as(
             "SELECT id, taxonomy_id, parent_id, code, slug, name, path, status 
