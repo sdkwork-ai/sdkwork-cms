@@ -142,3 +142,5 @@ allowBuilds:
   sharp: true
   "@parcel/watcher": true
   unrs-resolver: true
+overrides:
+  "@sdkwork/sdk-common": workspace:*

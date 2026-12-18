@@ -180,7 +180,7 @@ impl CmsSqlxRepository {
         // taxonomy inside the caller's organization scope, then verify
         // the parent site itself is visible to the caller.
         let parent_site_id: Option<i64> = sqlx::query_scalar(
-            "SELECT site_id FROM cms_taxonomy WHERE tenant_id = $1 AND id = $2 AND deleted_at IS NULL AND (organization_id = $3 OR organization_id = 0 OR $3 = 0)",
+            "SELECT site_id FROM cms_taxonomy WHERE tenant_id = $1 AND id = $2 AND deleted_at IS NULL AND organization_id = $3",
         )
         .bind(ctx.tenant_id)
         .bind(query.taxonomy_id)

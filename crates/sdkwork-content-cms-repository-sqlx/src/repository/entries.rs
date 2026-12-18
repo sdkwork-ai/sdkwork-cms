@@ -67,7 +67,7 @@ impl CmsSqlxRepository {
                 updated_at = $9,
                 updated_by = $10,
                 version = version + 1
-             WHERE tenant_id = $1 AND id = $2 AND version = $3 AND deleted_at IS NULL AND (organization_id = $11 OR $11 = 0)
+             WHERE tenant_id = $1 AND id = $2 AND version = $3 AND deleted_at IS NULL AND organization_id = $11
              RETURNING id, uuid, tenant_id, organization_id, site_id, content_type_id, channel_id, locale, title, slug, summary, entry_status, publication_status, published_at, version"
         )
         .bind(ctx.tenant_id)
@@ -129,7 +129,7 @@ impl CmsSqlxRepository {
     ) -> CmsResult<CmsEntry> {
         let row = sqlx::query_as::<_, crate::db::rows::CmsEntryRow>(
             "SELECT id, uuid, tenant_id, organization_id, site_id, content_type_id, channel_id, locale, title, slug, summary, entry_status, publication_status, published_at, version 
-             FROM cms_entry WHERE tenant_id = $1 AND id = $2 AND deleted_at IS NULL AND (organization_id = $3 OR organization_id = 0 OR $3 = 0)"
+             FROM cms_entry WHERE tenant_id = $1 AND id = $2 AND deleted_at IS NULL AND organization_id = $3"
         )
         .bind(ctx.tenant_id)
         .bind(entry_id)
@@ -151,7 +151,7 @@ impl CmsSqlxRepository {
 
         let mut sql = String::from(
             "SELECT id, uuid, tenant_id, organization_id, site_id, content_type_id, channel_id, locale, title, slug, summary, entry_status, publication_status, published_at, version 
-             FROM cms_entry WHERE tenant_id = $1 AND deleted_at IS NULL AND (organization_id = $2 OR organization_id = 0 OR $2 = 0)"
+             FROM cms_entry WHERE tenant_id = $1 AND deleted_at IS NULL AND organization_id = $2"
         );
         let mut bind_idx = 3;
 
@@ -426,7 +426,7 @@ impl CmsSqlxRepository {
     ) -> CmsResult<CommandResult> {
         let now = self.current_timestamp();
         let result = sqlx::query(
-            "UPDATE cms_entry_media SET status = 9, updated_at = $3 WHERE tenant_id = $1 AND id = $2 AND status = 1 AND (organization_id = $4 OR $4 = 0)"
+            "UPDATE cms_entry_media SET status = 9, updated_at = $3 WHERE tenant_id = $1 AND id = $2 AND status = 1 AND organization_id = $4"
         )
         .bind(ctx.tenant_id)
         .bind(media_id)
@@ -559,7 +559,7 @@ impl CmsSqlxRepository {
         .map_err(|e| sdkwork_content_cms_service::error::CmsError::internal(e.to_string()))?;
 
         sqlx::query(
-            "UPDATE cms_entry SET entry_status = 30, publication_status = 20, published_at = $3, published_version_id = current_version_id, updated_at = $3, updated_by = $4, version = version + 1 WHERE tenant_id = $1 AND id = $2 AND deleted_at IS NULL AND (organization_id = $5 OR $5 = 0)"
+            "UPDATE cms_entry SET entry_status = 30, publication_status = 20, published_at = $3, published_version_id = current_version_id, updated_at = $3, updated_by = $4, version = version + 1 WHERE tenant_id = $1 AND id = $2 AND deleted_at IS NULL AND organization_id = $5"
         )
         .bind(ctx.tenant_id)
         .bind(command.owner_id)
@@ -610,7 +610,7 @@ impl CmsSqlxRepository {
         .map_err(|e| sdkwork_content_cms_service::error::CmsError::internal(e.to_string()))?;
 
         sqlx::query(
-            "UPDATE cms_entry SET publication_status = 30, updated_at = $3, updated_by = $4, version = version + 1 WHERE tenant_id = $1 AND id = $2 AND deleted_at IS NULL AND (organization_id = $5 OR $5 = 0)"
+            "UPDATE cms_entry SET publication_status = 30, updated_at = $3, updated_by = $4, version = version + 1 WHERE tenant_id = $1 AND id = $2 AND deleted_at IS NULL AND organization_id = $5"
         )
         .bind(ctx.tenant_id)
         .bind(command.owner_id)
@@ -659,7 +659,7 @@ impl CmsSqlxRepository {
         .map_err(|e| sdkwork_content_cms_service::error::CmsError::internal(e.to_string()))?;
 
         sqlx::query(
-            "UPDATE cms_entry SET publication_status = 40, updated_at = $3, updated_by = $4, version = version + 1 WHERE tenant_id = $1 AND id = $2 AND deleted_at IS NULL AND (organization_id = $5 OR $5 = 0)"
+            "UPDATE cms_entry SET publication_status = 40, updated_at = $3, updated_by = $4, version = version + 1 WHERE tenant_id = $1 AND id = $2 AND deleted_at IS NULL AND organization_id = $5"
         )
         .bind(ctx.tenant_id)
         .bind(command.owner_id)
@@ -692,7 +692,7 @@ impl CmsSqlxRepository {
                 updated_at = $6,
                 updated_by = $7,
                 version = version + 1
-             WHERE tenant_id = $1 AND id = $2 AND version = $3 AND deleted_at IS NULL AND (organization_id = $8 OR $8 = 0)
+             WHERE tenant_id = $1 AND id = $2 AND version = $3 AND deleted_at IS NULL AND organization_id = $8
              RETURNING id, uuid, tenant_id, organization_id, site_id, content_type_id, channel_id, locale, title, slug, summary, entry_status, publication_status, published_at, version"
         )
         .bind(ctx.tenant_id)

@@ -13,7 +13,7 @@ impl CmsSqlxRepository {
         let limit = query.limit.min(100) as i64;
         let rows = sqlx::query_as::<_, crate::db::rows::CmsSiteRow>(
             "SELECT id, uuid, tenant_id, organization_id, code, name, default_locale, settings_json, status, version 
-             FROM cms_site WHERE tenant_id = $1 AND deleted_at IS NULL AND (organization_id = $2 OR organization_id = 0 OR $2 = 0) ORDER BY updated_at DESC, id DESC LIMIT $3"
+             FROM cms_site WHERE tenant_id = $1 AND deleted_at IS NULL AND organization_id = $2 ORDER BY updated_at DESC, id DESC LIMIT $3"
         )
         .bind(ctx.tenant_id)
         .bind(ctx.organization_id)
@@ -84,7 +84,7 @@ impl CmsSqlxRepository {
     ) -> CmsResult<CmsSite> {
         let row = sqlx::query_as::<_, crate::db::rows::CmsSiteRow>(
             "SELECT id, uuid, tenant_id, organization_id, code, name, default_locale, settings_json, status, version 
-             FROM cms_site WHERE tenant_id = $1 AND id = $2 AND deleted_at IS NULL AND (organization_id = $3 OR organization_id = 0 OR $3 = 0)"
+             FROM cms_site WHERE tenant_id = $1 AND id = $2 AND deleted_at IS NULL AND organization_id = $3"
         )
         .bind(ctx.tenant_id)
         .bind(site_id)
@@ -115,7 +115,7 @@ impl CmsSqlxRepository {
                 updated_at = $8,
                 updated_by = $9,
                 version = version + 1
-             WHERE tenant_id = $1 AND id = $2 AND version = $3 AND deleted_at IS NULL AND (organization_id = $10 OR $10 = 0)
+             WHERE tenant_id = $1 AND id = $2 AND version = $3 AND deleted_at IS NULL AND organization_id = $10
              RETURNING id, uuid, tenant_id, organization_id, code, name, default_locale, settings_json, status, version"
         )
         .bind(ctx.tenant_id)
@@ -147,7 +147,7 @@ impl CmsSqlxRepository {
     ) -> CmsResult<CommandResult> {
         let now = self.current_timestamp();
         let result = sqlx::query(
-            "UPDATE cms_site SET status = 9, deleted_at = $3, deleted_by = $4 WHERE tenant_id = $1 AND id = $2 AND deleted_at IS NULL AND (organization_id = $5 OR $5 = 0)"
+            "UPDATE cms_site SET status = 9, deleted_at = $3, deleted_by = $4 WHERE tenant_id = $1 AND id = $2 AND deleted_at IS NULL AND organization_id = $5"
         )
         .bind(ctx.tenant_id)
         .bind(site_id)
