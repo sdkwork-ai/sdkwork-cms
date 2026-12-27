@@ -1002,3 +1002,10 @@ CREATE INDEX IF NOT EXISTS idx_cms_feed_snapshot_feed_id
     ON cms_feed_snapshot (feed_id);
 CREATE INDEX IF NOT EXISTS idx_cms_feed_snapshot_publish_snapshot_id
     ON cms_feed_snapshot (publish_snapshot_id);
+
+-- Reference/FK and tenant-scope supporting indexes (DATABASE_SPEC.md section 10.1,
+-- DB180; baseline parity with 0004_cms_reference_indexes).
+CREATE INDEX IF NOT EXISTS idx_cms_entry_body_tenant_scope
+    ON cms_entry_body (tenant_id, id);
+CREATE INDEX IF NOT EXISTS idx_cms_entry_version_tenant_scope
+    ON cms_entry_version (tenant_id, id);
