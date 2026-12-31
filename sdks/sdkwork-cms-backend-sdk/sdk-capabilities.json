@@ -1,0 +1,808 @@
+{
+  "schemaVersion": 1,
+  "kind": "sdkwork.sdk.capabilities",
+  "templateVersion": "1",
+  "sourceFingerprint": "sha256:c9ac17eceb27fee626e9ff1ab6b15e000584d059ffb390adc124b83d99fa2687",
+  "generatedBy": "sdkwork-specs/tools/sync-sdk-docs.mjs",
+  "sdkFamily": "sdkwork-cms-backend-sdk",
+  "sdkName": "sdkwork-cms-backend-sdk",
+  "title": "SDKWork CMS Backend API SDK",
+  "sdkOwner": "sdkwork-cms",
+  "apiAuthority": "sdkwork-cms.backend",
+  "apiPrefix": "/backend/v3/api/cms",
+  "surface": "backend-api",
+  "protocol": "http-openapi",
+  "authModes": [
+    "dual-token"
+  ],
+  "primaryClient": "CmsBackendClient",
+  "packageName": "@sdkwork/cms-backend-sdk",
+  "languages": [],
+  "resources": [
+    {
+      "name": "cms.auditLogs",
+      "tag": "cms",
+      "operations": [
+        {
+          "operationId": "auditLogs.list",
+          "callPath": "cms.auditLogs.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/cms/audit_logs",
+          "auth": "dual-token",
+          "summary": "List CMS audit logs"
+        }
+      ]
+    },
+    {
+      "name": "cms.channels",
+      "tag": "cms",
+      "operations": [
+        {
+          "operationId": "channels.list",
+          "callPath": "cms.channels.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/cms/sites/{siteId}/channels",
+          "auth": "dual-token",
+          "summary": "List CMS channels"
+        },
+        {
+          "operationId": "channels.create",
+          "callPath": "cms.channels.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/cms/sites/{siteId}/channels",
+          "auth": "dual-token",
+          "summary": "Create CMS channel"
+        },
+        {
+          "operationId": "channels.update",
+          "callPath": "cms.channels.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/backend/v3/api/cms/channels/{channelId}",
+          "auth": "dual-token",
+          "summary": "Update CMS channel"
+        },
+        {
+          "operationId": "channels.delete",
+          "callPath": "cms.channels.delete",
+          "action": "delete",
+          "httpMethod": "DELETE",
+          "path": "/backend/v3/api/cms/channels/{channelId}",
+          "auth": "dual-token",
+          "summary": "Delete CMS channel"
+        }
+      ]
+    },
+    {
+      "name": "cms.contentFields",
+      "tag": "cms",
+      "operations": [
+        {
+          "operationId": "contentFields.list",
+          "callPath": "cms.contentFields.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/cms/content_types/{contentTypeId}/fields",
+          "auth": "dual-token",
+          "summary": "List CMS content fields"
+        },
+        {
+          "operationId": "contentFields.create",
+          "callPath": "cms.contentFields.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/cms/content_types/{contentTypeId}/fields",
+          "auth": "dual-token",
+          "summary": "Create CMS content field"
+        },
+        {
+          "operationId": "contentFields.update",
+          "callPath": "cms.contentFields.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/backend/v3/api/cms/content_fields/{fieldId}",
+          "auth": "dual-token",
+          "summary": "Update CMS content field"
+        },
+        {
+          "operationId": "contentFields.delete",
+          "callPath": "cms.contentFields.delete",
+          "action": "delete",
+          "httpMethod": "DELETE",
+          "path": "/backend/v3/api/cms/content_fields/{fieldId}",
+          "auth": "dual-token",
+          "summary": "Delete CMS content field"
+        }
+      ]
+    },
+    {
+      "name": "cms.contentTypes",
+      "tag": "cms",
+      "operations": [
+        {
+          "operationId": "contentTypes.list",
+          "callPath": "cms.contentTypes.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/cms/sites/{siteId}/content_types",
+          "auth": "dual-token",
+          "summary": "List CMS content types"
+        },
+        {
+          "operationId": "contentTypes.create",
+          "callPath": "cms.contentTypes.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/cms/sites/{siteId}/content_types",
+          "auth": "dual-token",
+          "summary": "Create CMS content type"
+        },
+        {
+          "operationId": "contentTypes.retrieve",
+          "callPath": "cms.contentTypes.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/cms/content_types/{contentTypeId}",
+          "auth": "dual-token",
+          "summary": "Retrieve CMS content type"
+        },
+        {
+          "operationId": "contentTypes.update",
+          "callPath": "cms.contentTypes.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/backend/v3/api/cms/content_types/{contentTypeId}",
+          "auth": "dual-token",
+          "summary": "Update CMS content type"
+        },
+        {
+          "operationId": "contentTypes.delete",
+          "callPath": "cms.contentTypes.delete",
+          "action": "delete",
+          "httpMethod": "DELETE",
+          "path": "/backend/v3/api/cms/content_types/{contentTypeId}",
+          "auth": "dual-token",
+          "summary": "Delete CMS content type"
+        }
+      ]
+    },
+    {
+      "name": "cms.entries",
+      "tag": "cms",
+      "operations": [
+        {
+          "operationId": "entries.create",
+          "callPath": "cms.entries.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/cms/entries",
+          "auth": "dual-token",
+          "summary": "Create CMS entry"
+        },
+        {
+          "operationId": "entries.update",
+          "callPath": "cms.entries.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/backend/v3/api/cms/entries/{entryId}",
+          "auth": "dual-token",
+          "summary": "Update CMS entry"
+        },
+        {
+          "operationId": "entries.delete",
+          "callPath": "cms.entries.delete",
+          "action": "delete",
+          "httpMethod": "DELETE",
+          "path": "/backend/v3/api/cms/entries/{entryId}",
+          "auth": "dual-token",
+          "summary": "Delete CMS entry"
+        },
+        {
+          "operationId": "entries.publish",
+          "callPath": "cms.entries.publish",
+          "action": "publish",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/cms/entries/{entryId}:publish",
+          "auth": "dual-token",
+          "summary": "Publish CMS entry"
+        },
+        {
+          "operationId": "entries.unpublish",
+          "callPath": "cms.entries.unpublish",
+          "action": "unpublish",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/cms/entries/{entryId}:unpublish",
+          "auth": "dual-token",
+          "summary": "Unpublish CMS entry"
+        },
+        {
+          "operationId": "entries.rollback",
+          "callPath": "cms.entries.rollback",
+          "action": "rollback",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/cms/entries/{entryId}:rollback",
+          "auth": "dual-token",
+          "summary": "Rollback CMS entry"
+        },
+        {
+          "operationId": "entries.schedule",
+          "callPath": "cms.entries.schedule",
+          "action": "schedule",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/cms/entries/{entryId}:schedule",
+          "auth": "dual-token",
+          "summary": "Schedule CMS entry publication"
+        }
+      ]
+    },
+    {
+      "name": "cms.entries.body",
+      "tag": "cms",
+      "operations": [
+        {
+          "operationId": "entries.body.update",
+          "callPath": "cms.entries.body.update",
+          "action": "update",
+          "httpMethod": "PUT",
+          "path": "/backend/v3/api/cms/entries/{entryId}/body",
+          "auth": "dual-token",
+          "summary": "Update CMS entry body"
+        }
+      ]
+    },
+    {
+      "name": "cms.entries.fields",
+      "tag": "cms",
+      "operations": [
+        {
+          "operationId": "entries.fields.update",
+          "callPath": "cms.entries.fields.update",
+          "action": "update",
+          "httpMethod": "PUT",
+          "path": "/backend/v3/api/cms/entries/{entryId}/fields",
+          "auth": "dual-token",
+          "summary": "Replace CMS entry field values"
+        }
+      ]
+    },
+    {
+      "name": "cms.entries.management",
+      "tag": "cms",
+      "operations": [
+        {
+          "operationId": "entries.management.list",
+          "callPath": "cms.entries.management.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/cms/entries",
+          "auth": "dual-token",
+          "summary": "List CMS entries for management"
+        },
+        {
+          "operationId": "entries.management.retrieve",
+          "callPath": "cms.entries.management.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/cms/entries/{entryId}",
+          "auth": "dual-token",
+          "summary": "Retrieve CMS entry for management"
+        }
+      ]
+    },
+    {
+      "name": "cms.entries.media",
+      "tag": "cms",
+      "operations": [
+        {
+          "operationId": "entries.media.list",
+          "callPath": "cms.entries.media.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/cms/entries/{entryId}/media",
+          "auth": "dual-token",
+          "summary": "List CMS entry media"
+        },
+        {
+          "operationId": "entries.media.create",
+          "callPath": "cms.entries.media.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/cms/entries/{entryId}/media",
+          "auth": "dual-token",
+          "summary": "Attach Drive-backed media to CMS entry"
+        },
+        {
+          "operationId": "entries.media.delete",
+          "callPath": "cms.entries.media.delete",
+          "action": "delete",
+          "httpMethod": "DELETE",
+          "path": "/backend/v3/api/cms/entries/{entryId}/media/{mediaId}",
+          "auth": "dual-token",
+          "summary": "Detach CMS entry media"
+        }
+      ]
+    },
+    {
+      "name": "cms.entries.terms",
+      "tag": "cms",
+      "operations": [
+        {
+          "operationId": "entries.terms.update",
+          "callPath": "cms.entries.terms.update",
+          "action": "update",
+          "httpMethod": "PUT",
+          "path": "/backend/v3/api/cms/entries/{entryId}/terms",
+          "auth": "dual-token",
+          "summary": "Replace CMS entry taxonomy terms"
+        }
+      ]
+    },
+    {
+      "name": "cms.entries.versions",
+      "tag": "cms",
+      "operations": [
+        {
+          "operationId": "entries.versions.list",
+          "callPath": "cms.entries.versions.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/cms/entries/{entryId}/versions",
+          "auth": "dual-token",
+          "summary": "List CMS entry versions"
+        }
+      ]
+    },
+    {
+      "name": "cms.feedItems",
+      "tag": "cms",
+      "operations": [
+        {
+          "operationId": "feedItems.list",
+          "callPath": "cms.feedItems.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/cms/feeds/{feedId}/items",
+          "auth": "dual-token",
+          "summary": "List CMS feed items"
+        },
+        {
+          "operationId": "feedItems.update",
+          "callPath": "cms.feedItems.update",
+          "action": "update",
+          "httpMethod": "PUT",
+          "path": "/backend/v3/api/cms/feeds/{feedId}/items",
+          "auth": "dual-token",
+          "summary": "Upsert CMS feed items"
+        },
+        {
+          "operationId": "feedItems.delete",
+          "callPath": "cms.feedItems.delete",
+          "action": "delete",
+          "httpMethod": "DELETE",
+          "path": "/backend/v3/api/cms/feed_items/{itemId}",
+          "auth": "dual-token",
+          "summary": "Delete CMS feed item"
+        }
+      ]
+    },
+    {
+      "name": "cms.feedRules",
+      "tag": "cms",
+      "operations": [
+        {
+          "operationId": "feedRules.list",
+          "callPath": "cms.feedRules.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/cms/feeds/{feedId}/rules",
+          "auth": "dual-token",
+          "summary": "List CMS feed rules"
+        },
+        {
+          "operationId": "feedRules.create",
+          "callPath": "cms.feedRules.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/cms/feeds/{feedId}/rules",
+          "auth": "dual-token",
+          "summary": "Create CMS feed rule"
+        },
+        {
+          "operationId": "feedRules.update",
+          "callPath": "cms.feedRules.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/backend/v3/api/cms/feed_rules/{ruleId}",
+          "auth": "dual-token",
+          "summary": "Update CMS feed rule"
+        },
+        {
+          "operationId": "feedRules.delete",
+          "callPath": "cms.feedRules.delete",
+          "action": "delete",
+          "httpMethod": "DELETE",
+          "path": "/backend/v3/api/cms/feed_rules/{ruleId}",
+          "auth": "dual-token",
+          "summary": "Delete CMS feed rule"
+        }
+      ]
+    },
+    {
+      "name": "cms.feeds",
+      "tag": "cms",
+      "operations": [
+        {
+          "operationId": "feeds.create",
+          "callPath": "cms.feeds.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/cms/feeds",
+          "auth": "dual-token",
+          "summary": "Create CMS feed"
+        },
+        {
+          "operationId": "feeds.update",
+          "callPath": "cms.feeds.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/backend/v3/api/cms/feeds/{feedId}",
+          "auth": "dual-token",
+          "summary": "Update CMS feed"
+        },
+        {
+          "operationId": "feeds.delete",
+          "callPath": "cms.feeds.delete",
+          "action": "delete",
+          "httpMethod": "DELETE",
+          "path": "/backend/v3/api/cms/feeds/{feedId}",
+          "auth": "dual-token",
+          "summary": "Delete CMS feed"
+        },
+        {
+          "operationId": "feeds.publish",
+          "callPath": "cms.feeds.publish",
+          "action": "publish",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/cms/feeds/{feedId}:publish",
+          "auth": "dual-token",
+          "summary": "Publish CMS feed"
+        }
+      ]
+    },
+    {
+      "name": "cms.feeds.management",
+      "tag": "cms",
+      "operations": [
+        {
+          "operationId": "feeds.management.list",
+          "callPath": "cms.feeds.management.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/cms/feeds",
+          "auth": "dual-token",
+          "summary": "List CMS feeds for management"
+        },
+        {
+          "operationId": "feeds.management.retrieve",
+          "callPath": "cms.feeds.management.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/cms/feeds/{feedId}",
+          "auth": "dual-token",
+          "summary": "Retrieve CMS feed for management"
+        }
+      ]
+    },
+    {
+      "name": "cms.feeds.snapshots",
+      "tag": "cms",
+      "operations": [
+        {
+          "operationId": "feeds.snapshots.retrieve",
+          "callPath": "cms.feeds.snapshots.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/cms/feeds/{feedId}/snapshots/{snapshotId}",
+          "auth": "dual-token",
+          "summary": "Retrieve CMS feed snapshot"
+        }
+      ]
+    },
+    {
+      "name": "cms.outboxEvents",
+      "tag": "cms",
+      "operations": [
+        {
+          "operationId": "outboxEvents.list",
+          "callPath": "cms.outboxEvents.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/cms/outbox_events",
+          "auth": "dual-token",
+          "summary": "List CMS outbox events"
+        },
+        {
+          "operationId": "outboxEvents.retry",
+          "callPath": "cms.outboxEvents.retry",
+          "action": "retry",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/cms/outbox_events/{eventId}:retry",
+          "auth": "dual-token",
+          "summary": "Retry CMS outbox event"
+        }
+      ]
+    },
+    {
+      "name": "cms.pages",
+      "tag": "cms",
+      "operations": [
+        {
+          "operationId": "pages.create",
+          "callPath": "cms.pages.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/cms/pages",
+          "auth": "dual-token",
+          "summary": "Create CMS page"
+        },
+        {
+          "operationId": "pages.update",
+          "callPath": "cms.pages.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/backend/v3/api/cms/pages/{pageId}",
+          "auth": "dual-token",
+          "summary": "Update CMS page"
+        },
+        {
+          "operationId": "pages.delete",
+          "callPath": "cms.pages.delete",
+          "action": "delete",
+          "httpMethod": "DELETE",
+          "path": "/backend/v3/api/cms/pages/{pageId}",
+          "auth": "dual-token",
+          "summary": "Delete CMS page"
+        },
+        {
+          "operationId": "pages.publish",
+          "callPath": "cms.pages.publish",
+          "action": "publish",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/cms/pages/{pageId}:publish",
+          "auth": "dual-token",
+          "summary": "Publish CMS page"
+        }
+      ]
+    },
+    {
+      "name": "cms.pages.blocks",
+      "tag": "cms",
+      "operations": [
+        {
+          "operationId": "pages.blocks.update",
+          "callPath": "cms.pages.blocks.update",
+          "action": "update",
+          "httpMethod": "PUT",
+          "path": "/backend/v3/api/cms/pages/{pageId}/blocks",
+          "auth": "dual-token",
+          "summary": "Replace CMS page blocks"
+        }
+      ]
+    },
+    {
+      "name": "cms.pages.management",
+      "tag": "cms",
+      "operations": [
+        {
+          "operationId": "pages.management.list",
+          "callPath": "cms.pages.management.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/cms/pages",
+          "auth": "dual-token",
+          "summary": "List CMS pages for management"
+        },
+        {
+          "operationId": "pages.management.retrieve",
+          "callPath": "cms.pages.management.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/cms/pages/{pageId}",
+          "auth": "dual-token",
+          "summary": "Retrieve CMS page for management"
+        }
+      ]
+    },
+    {
+      "name": "cms.sites",
+      "tag": "cms",
+      "operations": [
+        {
+          "operationId": "sites.list",
+          "callPath": "cms.sites.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/cms/sites",
+          "auth": "dual-token",
+          "summary": "List CMS sites"
+        },
+        {
+          "operationId": "sites.create",
+          "callPath": "cms.sites.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/cms/sites",
+          "auth": "dual-token",
+          "summary": "Create CMS site"
+        },
+        {
+          "operationId": "sites.retrieve",
+          "callPath": "cms.sites.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/cms/sites/{siteId}",
+          "auth": "dual-token",
+          "summary": "Retrieve CMS site"
+        },
+        {
+          "operationId": "sites.update",
+          "callPath": "cms.sites.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/backend/v3/api/cms/sites/{siteId}",
+          "auth": "dual-token",
+          "summary": "Update CMS site"
+        },
+        {
+          "operationId": "sites.delete",
+          "callPath": "cms.sites.delete",
+          "action": "delete",
+          "httpMethod": "DELETE",
+          "path": "/backend/v3/api/cms/sites/{siteId}",
+          "auth": "dual-token",
+          "summary": "Delete CMS site"
+        }
+      ]
+    },
+    {
+      "name": "cms.taxonomies",
+      "tag": "cms",
+      "operations": [
+        {
+          "operationId": "taxonomies.list",
+          "callPath": "cms.taxonomies.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/cms/sites/{siteId}/taxonomies",
+          "auth": "dual-token",
+          "summary": "List CMS taxonomies"
+        },
+        {
+          "operationId": "taxonomies.create",
+          "callPath": "cms.taxonomies.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/cms/sites/{siteId}/taxonomies",
+          "auth": "dual-token",
+          "summary": "Create CMS taxonomy"
+        },
+        {
+          "operationId": "taxonomies.update",
+          "callPath": "cms.taxonomies.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/backend/v3/api/cms/taxonomies/{taxonomyId}",
+          "auth": "dual-token",
+          "summary": "Update CMS taxonomy"
+        },
+        {
+          "operationId": "taxonomies.delete",
+          "callPath": "cms.taxonomies.delete",
+          "action": "delete",
+          "httpMethod": "DELETE",
+          "path": "/backend/v3/api/cms/taxonomies/{taxonomyId}",
+          "auth": "dual-token",
+          "summary": "Delete CMS taxonomy"
+        }
+      ]
+    },
+    {
+      "name": "cms.taxonomyTerms",
+      "tag": "cms",
+      "operations": [
+        {
+          "operationId": "taxonomyTerms.list",
+          "callPath": "cms.taxonomyTerms.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/cms/taxonomies/{taxonomyId}/terms",
+          "auth": "dual-token",
+          "summary": "List CMS taxonomy terms"
+        },
+        {
+          "operationId": "taxonomyTerms.create",
+          "callPath": "cms.taxonomyTerms.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/cms/taxonomies/{taxonomyId}/terms",
+          "auth": "dual-token",
+          "summary": "Create CMS taxonomy term"
+        },
+        {
+          "operationId": "taxonomyTerms.update",
+          "callPath": "cms.taxonomyTerms.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/backend/v3/api/cms/taxonomy_terms/{termId}",
+          "auth": "dual-token",
+          "summary": "Update CMS taxonomy term"
+        },
+        {
+          "operationId": "taxonomyTerms.delete",
+          "callPath": "cms.taxonomyTerms.delete",
+          "action": "delete",
+          "httpMethod": "DELETE",
+          "path": "/backend/v3/api/cms/taxonomy_terms/{termId}",
+          "auth": "dual-token",
+          "summary": "Delete CMS taxonomy term"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "workspace": "sdkwork-iam-backend-sdk",
+      "role": "iam-admin-context",
+      "required": true,
+      "apiAuthority": "sdkwork-iam-backend-api",
+      "apiPrefix": "/backend/v3/api",
+      "packageByLanguage": {}
+    },
+    {
+      "workspace": "../sdkwork-drive/sdks/sdkwork-drive-backend-sdk",
+      "role": "media-governance",
+      "required": true,
+      "apiAuthority": null,
+      "apiPrefix": "/backend/v3/api",
+      "packageByLanguage": {}
+    },
+    {
+      "workspace": "../sdkwork-search/sdks/sdkwork-search-backend-sdk",
+      "role": "search-rebuild-and-ranking",
+      "required": false,
+      "apiAuthority": null,
+      "apiPrefix": "/backend/v3/api",
+      "packageByLanguage": {}
+    }
+  ],
+  "docs": {
+    "readme": "README.md",
+    "agents": "AGENTS.md",
+    "capabilities": "sdk-capabilities.json",
+    "skill": "skills/cms-backend-sdk-integration/SKILL.md",
+    "repoIndex": "sdks/README.md",
+    "generatedReadmes": []
+  },
+  "regenerate": {
+    "generate": null,
+    "syncDocs": "node ../sdkwork-specs/tools/sync-sdk-docs.mjs --repo .",
+    "checkDocs": "node ../sdkwork-specs/tools/check-sdk-docs-standard.mjs --repo .",
+    "verify": [
+      "powershell -NoProfile -Command \"Get-Content sdks/sdkwork-cms-backend-sdk/sdk-manifest.json -Raw | ConvertFrom-Json | Out-Null\""
+    ]
+  },
+  "constraints": [
+    "no-raw-http-for-missing-methods",
+    "no-generated-output-edits",
+    "no-local-dto-forks",
+    "no-manual-auth-headers",
+    "no-tenant-selector-parameters",
+    "no-client-generated-trace-id",
+    "no-dependency-api-regeneration",
+    "no-backend-sdk-outside-backend-admin",
+    "no-hardcoded-credentials"
+  ]
+}

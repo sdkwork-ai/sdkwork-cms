@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "kind": "sdkwork.sdk.capabilities",
+  "templateVersion": "1",
+  "sourceFingerprint": "sha256:d53316c626f9233c2f310087525f9b5f783ae1a466534b47830efbb6b83b7738",
+  "generatedBy": "sdkwork-specs/tools/sync-sdk-docs.mjs",
+  "sdkFamily": "sdkwork-cms-app-sdk",
+  "sdkName": "sdkwork-cms-app-sdk",
+  "title": "SDKWork CMS App API SDK",
+  "sdkOwner": "sdkwork-cms",
+  "apiAuthority": "sdkwork-cms.app",
+  "apiPrefix": "/app/v3/api/cms",
+  "surface": "app-api",
+  "protocol": "http-openapi",
+  "authModes": [
+    "anonymous",
+    "dual-token"
+  ],
+  "primaryClient": "CmsAppClient",
+  "packageName": "@sdkwork/cms-app-sdk",
+  "languages": [],
+  "resources": [
+    {
+      "name": "cms.delivery.bootstrap",
+      "tag": "cms",
+      "operations": [
+        {
+          "operationId": "delivery.bootstrap.retrieve",
+          "callPath": "cms.delivery.bootstrap.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/cms/sites/{siteCode}/bootstrap",
+          "auth": "anonymous",
+          "summary": "Retrieve CMS delivery bootstrap for a site"
+        }
+      ]
+    },
+    {
+      "name": "cms.delivery.entries",
+      "tag": "cms",
+      "operations": [
+        {
+          "operationId": "delivery.entries.retrieve",
+          "callPath": "cms.delivery.entries.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/cms/sites/{siteCode}/entries:resolve",
+          "auth": "anonymous",
+          "summary": "Resolve a published CMS entry by slug for app delivery"
+        },
+        {
+          "operationId": "delivery.entries.retrieve",
+          "callPath": "cms.delivery.entries.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/cms/entries/{entryId}",
+          "auth": "anonymous",
+          "summary": "Retrieve a published CMS entry for app delivery"
+        }
+      ]
+    },
+    {
+      "name": "cms.delivery.feeds.items",
+      "tag": "cms",
+      "operations": [
+        {
+          "operationId": "delivery.feeds.items.list",
+          "callPath": "cms.delivery.feeds.items.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/cms/sites/{siteCode}/feeds/{feedCode}/items",
+          "auth": "anonymous",
+          "summary": "List CMS feed items for app delivery"
+        }
+      ]
+    },
+    {
+      "name": "cms.delivery.pages",
+      "tag": "cms",
+      "operations": [
+        {
+          "operationId": "delivery.pages.retrieve",
+          "callPath": "cms.delivery.pages.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/cms/sites/{siteCode}/pages:resolve",
+          "auth": "anonymous",
+          "summary": "Resolve a CMS page by path for app delivery"
+        }
+      ]
+    },
+    {
+      "name": "cms.favorites",
+      "tag": "cms",
+      "operations": [
+        {
+          "operationId": "favorites.list",
+          "callPath": "cms.favorites.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/cms/favorites",
+          "auth": "dual-token",
+          "summary": "List the current user favorites with type filter, cursor pagination, and search"
+        },
+        {
+          "operationId": "favorites.create",
+          "callPath": "cms.favorites.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/cms/favorites",
+          "auth": "dual-token",
+          "summary": "Create or refresh a user favorite for a content object"
+        },
+        {
+          "operationId": "favorites.delete",
+          "callPath": "cms.favorites.delete",
+          "action": "delete",
+          "httpMethod": "DELETE",
+          "path": "/app/v3/api/cms/favorites/{favoriteId}",
+          "auth": "dual-token",
+          "summary": "Delete a user favorite"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "workspace": "sdkwork-iam-app-sdk",
+      "role": "iam-login-context",
+      "required": true,
+      "apiAuthority": "sdkwork-iam-app-api",
+      "apiPrefix": "/app/v3/api",
+      "packageByLanguage": {}
+    },
+    {
+      "workspace": "../sdkwork-drive/sdks/sdkwork-drive-app-sdk",
+      "role": "media-upload",
+      "required": true,
+      "apiAuthority": null,
+      "apiPrefix": "/app/v3/api",
+      "packageByLanguage": {}
+    }
+  ],
+  "docs": {
+    "readme": "README.md",
+    "agents": "AGENTS.md",
+    "capabilities": "sdk-capabilities.json",
+    "skill": "skills/cms-app-sdk-integration/SKILL.md",
+    "repoIndex": "sdks/README.md",
+    "generatedReadmes": []
+  },
+  "regenerate": {
+    "generate": null,
+    "syncDocs": "node ../sdkwork-specs/tools/sync-sdk-docs.mjs --repo .",
+    "checkDocs": "node ../sdkwork-specs/tools/check-sdk-docs-standard.mjs --repo .",
+    "verify": [
+      "powershell -NoProfile -Command \"Get-Content sdks/sdkwork-cms-app-sdk/sdk-manifest.json -Raw | ConvertFrom-Json | Out-Null\""
+    ]
+  },
+  "constraints": [
+    "no-raw-http-for-missing-methods",
+    "no-generated-output-edits",
+    "no-local-dto-forks",
+    "no-manual-auth-headers",
+    "no-tenant-selector-parameters",
+    "no-client-generated-trace-id",
+    "no-dependency-api-regeneration",
+    "no-backend-sdk-outside-backend-admin",
+    "no-hardcoded-credentials"
+  ]
+}

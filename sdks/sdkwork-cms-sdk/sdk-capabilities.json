@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "kind": "sdkwork.sdk.capabilities",
+  "templateVersion": "1",
+  "sourceFingerprint": "sha256:545eae4723b834474cbed15d83a44830d33d3de965e238d11a79b35819f6929c",
+  "generatedBy": "sdkwork-specs/tools/sync-sdk-docs.mjs",
+  "sdkFamily": "sdkwork-cms-sdk",
+  "sdkName": "sdkwork-cms-sdk",
+  "title": "SDKWork CMS Open API SDK",
+  "sdkOwner": "sdkwork-cms",
+  "apiAuthority": "sdkwork-cms.open",
+  "apiPrefix": "/cms/v3/api",
+  "surface": "open-api",
+  "protocol": "http-openapi",
+  "authModes": [
+    "api-key"
+  ],
+  "primaryClient": "CmsClient",
+  "packageName": "@sdkwork/cms-sdk",
+  "languages": [],
+  "resources": [
+    {
+      "name": "cms.entries",
+      "tag": "cms",
+      "operations": [
+        {
+          "operationId": "entries.list",
+          "callPath": "cms.entries.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/cms/v3/api/entries",
+          "auth": "api-key",
+          "summary": "List published CMS entries"
+        },
+        {
+          "operationId": "entries.retrieve",
+          "callPath": "cms.entries.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/cms/v3/api/entries/{entryId}",
+          "auth": "api-key",
+          "summary": "Retrieve a published CMS entry"
+        },
+        {
+          "operationId": "entries.retrieve",
+          "callPath": "cms.entries.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/cms/v3/api/entries:resolve",
+          "auth": "api-key",
+          "summary": "Resolve a published CMS entry by slug"
+        }
+      ]
+    },
+    {
+      "name": "cms.feeds.items",
+      "tag": "cms",
+      "operations": [
+        {
+          "operationId": "feeds.items.list",
+          "callPath": "cms.feeds.items.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/cms/v3/api/feeds/{feedCode}/items",
+          "auth": "api-key",
+          "summary": "List published CMS feed items"
+        }
+      ]
+    },
+    {
+      "name": "cms.pages",
+      "tag": "cms",
+      "operations": [
+        {
+          "operationId": "pages.retrieve",
+          "callPath": "cms.pages.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/cms/v3/api/pages:resolve",
+          "auth": "api-key",
+          "summary": "Resolve a published CMS page by path"
+        }
+      ]
+    }
+  ],
+  "dependencies": [],
+  "docs": {
+    "readme": "README.md",
+    "agents": "AGENTS.md",
+    "capabilities": "sdk-capabilities.json",
+    "skill": "skills/cms-sdk-integration/SKILL.md",
+    "repoIndex": "sdks/README.md",
+    "generatedReadmes": []
+  },
+  "regenerate": {
+    "generate": null,
+    "syncDocs": "node ../sdkwork-specs/tools/sync-sdk-docs.mjs --repo .",
+    "checkDocs": "node ../sdkwork-specs/tools/check-sdk-docs-standard.mjs --repo .",
+    "verify": [
+      "powershell -NoProfile -Command \"Get-Content sdks/sdkwork-cms-sdk/sdk-manifest.json -Raw | ConvertFrom-Json | Out-Null\""
+    ]
+  },
+  "constraints": [
+    "no-raw-http-for-missing-methods",
+    "no-generated-output-edits",
+    "no-local-dto-forks",
+    "no-manual-auth-headers",
+    "no-tenant-selector-parameters",
+    "no-client-generated-trace-id",
+    "no-dependency-api-regeneration",
+    "no-backend-sdk-outside-backend-admin",
+    "no-hardcoded-credentials"
+  ]
+}
