@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "prod": "node ../sdkwork-specs/tools/oem-browser-online-dev.mjs --root . --deployment-profile cloud --environment production",
     "stop": "pnpm exec sdkwork-app stop",
     "build": "pnpm exec sdkwork-app build",
     "db:materialize:contract": "node ../sdkwork-specs/tools/materialize-database-contract-from-baseline.mjs --root . --baseline database/ddl/baseline/postgres/0001_cms_baseline.sql --module-id cms --owner cms-platform --prefixes cms_ --engines postgres",
